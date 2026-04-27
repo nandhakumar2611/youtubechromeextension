@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "PII Guard for Claude",
+  "version": "1.0.0",
+  "description": "Detects and redacts personal information before sending messages to Claude AI",
+  "icons": {
+    "16":  "assets/bookmark.png",
+    "48":  "assets/bookmark.png",
+    "128": "assets/bookmark.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*","https://chatgpt.com/*", "https://gemini.google.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "permissions": ["storage"],
+  "host_permissions": ["https://claude.ai/*","https://chatgpt.com/*", "https://gemini.google.com/*"],
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["https://claude.ai/*"]
+    }
+  ]
+}
